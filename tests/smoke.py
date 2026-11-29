@@ -44,11 +44,12 @@ def run_mono(game, core, exe, dll, version, extra):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--game", type=Path, default=Path(r"D:\SteamLibrary\steamapps\common\Super Fantasy Kingdom"))
-    parser.add_argument("--profile", type=Path, default=Path(os.environ["APPDATA"]) /
-                        "Thunderstore Mod Manager/DataFolder/SuperFantasyKingdom/profiles/Test - Mods")
+    parser.add_argument("--game", type=Path, default=os.environ.get("GameDir") or None)
+    parser.add_argument("--profile", type=Path, default=os.environ.get("ProfileDir") or None)
     parser.add_argument("--compat-dlls", type=Path, help="Optional directory containing ExtraStartingCarrier, CheatMenu, DailyCaravan and CaravanCommissions DLLs")
     args = parser.parse_args()
+    if args.game is None or args.profile is None:
+        parser.error("set GameDir and ProfileDir or pass --game and --profile")
     version = json.loads((ROOT / "thunderstore/manifest.json").read_text())["version_number"]
     core = args.profile / "BepInEx/core"
     archive = ROOT / "dist" / f"KingdomCharters-{version}.zip"
