@@ -32,6 +32,8 @@ The mod code is [MIT licensed](LICENSE). Super Fantasy Kingdom, its assets and t
 
 ## Compatibility
 
+This release was checked in the combined Human and Undead lineup on Super Fantasy Kingdom **0.8.071** (Steam build 27039786).
+
 - Verified on Super Fantasy Kingdom **0.8.070**. Challenge runs use their own rules. Existing saves without a charter continue under standard rules.
 - Supply charters require two distinct materials with usable stores. If the kingdom lacks a pair, the opening confirmation offers Standard Run. Debt collection begins after opening grants from the king’s dialogue, the starter screen and the game’s starting-resource grant.
 - [Visitor Calendar](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/VisitorCalendar/) shows an early arrival once the date is known. The debt badge clears the compact strip and expanded ledger in [Daybook](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/Daybook/).

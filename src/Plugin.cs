@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace KingdomCharters
 {
-    [BepInPlugin(Id, "Kingdom Charters", "0.1.4")]
+    [BepInPlugin(Id, "Kingdom Charters", "0.1.5")]
     [BepInDependency("sfk.dailycaravan", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -32,6 +32,15 @@ namespace KingdomCharters
 
         private void Awake()
         {
+            const string testedGameVersion = "0.8.071";
+            var runningGameVersion = UnityEngine.Application.version;
+            if (!System.Version.TryParse(runningGameVersion, out var gameVersion) ||
+                gameVersion > new System.Version(testedGameVersion))
+            {
+                Logger.LogWarning($"Super Fantasy Kingdom {runningGameVersion} is untested for this mod. " +
+                    $"Last tested on {testedGameVersion}. If you encounter an issue while playing with this mod, report it at https://github.com/GKJ-Super-Fantasy-Kingdom/kingdom-charters/issues");
+            }
+
             Instance = this;
             Picker = gameObject.AddComponent<CharterPicker>();
             gameObject.AddComponent<DebtHud>();
