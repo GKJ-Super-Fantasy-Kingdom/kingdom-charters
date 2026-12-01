@@ -1,20 +1,21 @@
 # Current release
 
-Package `KingdomCharters`. Source manifest version `0.1.4`.
+- Status — Local package verified.
+- Package — KingdomCharters 0.1.5
+- Game — Super Fantasy Kingdom 0.8.071
+- ZIP filename — KingdomCharters-0.1.5.zip
+- ZIP SHA-256 — 9a79ceb7bef950feca3e7340c85720f0334c1fc8b31cc04de4068f9cef0b0714
+- DLL SHA-256 — d89e2016f2b38a132e9f0afd5082a41dac45e1e40b25eacefe2d87c6ec0e2869
+- Verified on — 2026-12-01
+- Evidence scope — Installed game checks, package verification and managed-code equivalence with the live-tested candidate.
 
 ## Build and package inputs
 
-- C# project and checks. [KingdomCharters.csproj](../../KingdomCharters.csproj) · [tests](../../tests)
-- Package manifest, icon, and recipe. [thunderstore/manifest.json](../../thunderstore/manifest.json) · [thunderstore/icon.png](../../thunderstore/icon.png) · [package.py](../../package.py)
-- Packaged README source. [thunderstore/README.md](../../thunderstore/README.md)
-- Approved screenshots. [docs/screenshots](../../docs/screenshots)
-- Working source license. [LICENSE](../../LICENSE)
-- Existing release and test receipts. [docs/store-listing-verification.md](../../docs/store-listing-verification.md)
+- [Build project](../../KingdomCharters.csproj), [package recipe](../../package.py), [manifest](../../thunderstore/manifest.json), [player guide](../../thunderstore/README.md), and [icon](../../thunderstore/icon.png).
+- Source revision e0c5613f37fb4b82d90437190603f9cd4eb3f7b2. The package was built from an isolated clean revision against Steam build 27039786 and the BepInEx 5 loader.
 
-## Release record
+## Verification
 
-- Verified public version `0.1.4` in Super Fantasy Kingdom → Mods. [Thunderstore listing](https://thunderstore.io/c/super-fantasy-kingdom/p/GKJ/KingdomCharters/)
-- Source tag `v0.1.4` at `8a92cc770637fcccf1402db1dc4dde8970bd84c2`. [GitHub tag](https://github.com/GKJ-Super-Fantasy-Kingdom/kingdom-charters/tree/v0.1.4)
-- Exact public ZIP SHA-256 `97ab8390cb771d9f02bd7fa0c40fb3e292c0fa4da62201642517710dc4552b74`.
-- Packaged DLL SHA-256 `db03f7e1dab883267eae30f3d4e3084cb2d01d8eb2baa5e27a7252fe09506ee9`.
-- An isolated source rebuild matched the public DLL after normalizing build metadata. The ZIP hash identifies the distributed archive.
+- Checked manifest, plugin name and version, archive member inventory, icon, README and license bytes.
+- Compared the release DLL with the candidate. Managed signatures, method bodies, exception handlers, dependency references, and embedded resources matched after allowing for version metadata.
+- The prior-version DLL loaded in the combined Human and Undead gameplay and Continue checks.
